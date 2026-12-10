@@ -172,7 +172,8 @@ script (it handles partly patched cards) or use `--fix-checksum` / `--restore` a
 Build the helpers once and reuse them:
 
 ```bash
-sudo ./ez-x710-unlock.sh --build-only                      # creates ./ez-x710-prebuilt (static binaries)
+# creates ./ez-x710-prebuilt (static binaries)
+sudo ./ez-x710-unlock.sh --build-only
 # copy the repo + ez-x710-prebuilt to the other machine, then:
 sudo ./ez-x710-unlock.sh --prebuilt ./ez-x710-prebuilt --dry-run
 sudo ./ez-x710-unlock.sh --prebuilt ./ez-x710-prebuilt
@@ -201,7 +202,7 @@ The helpers are three tiny programs generated from sources embedded in the bash 
 
 - Dell branded Intel X710-DA2 10GbE SFP+ `8086:1572` (rev 02), firmware 9.856 / NVM 9.56, Debian-based host.
   Unlock completed, all four structures verified, checksum updated. A third-party 10G-LR module is read by the
-  card without an "unsupported module" error. Ethtool (-m) shows expected information. Link came up without issues
+  card without an "unsupported module" error in dmesg. Ethtool (-m) shows expected information. Link came up without issues
   with a common 20 meter OS2 cable, and reached 9.90 Gbits/sec with iperf3.
 - The script's logic (discovery, sanity checks, partly patched cards, write/checksum failures, driver lock and
   retry, self-cut protection, device-ID refusal) was additionally exercised against a simulated NVM and a stubbed
